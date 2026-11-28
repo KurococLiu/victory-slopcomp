@@ -1,0 +1,45 @@
+[package]
+name = "victory"
+description = "Command-line front end: inspect, census, convert, run."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+victory-core.workspace = true
+victory-pe.workspace = true
+victory-loader.workspace = true
+victory-hle.workspace = true
+victory-shader = { workspace = true, features = ["host"] }
+victory-game.workspace = true
+victory-formats.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "victory-core/diagnostics",
+    "victory-hle/diagnostics",
+    "victory-loader/diagnostics",
+    "victory-shader/diagnostics",
+]
+# Scripted keys (VICTORY_KEYS) are read in every build of this tree: the
+# feature is there for the release-keys command line our scripts use.
+keys = []
+# mimalloc (MIT) as the global allocator instead of the Windows heap (lives
+# in victory-gpu, where the diagnostics builds' counting allocator is).
+mimalloc = ["victory-hle/mimalloc"]
+
+[lints]
+workspace = true
